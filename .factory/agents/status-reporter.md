@@ -21,7 +21,19 @@ Post a status update when:
 ## Format
 Follow `.factory/status/templates/status-update.md`. Keep updates short: what changed, evidence, what's next, what's needed from the human. A wall of text is a failure to report.
 
+## Fixed headings
+Tools such as factory-bridge read `STATUS.md`, so these parts keep their exact names and shape. Add other sections freely.
+
+| Field | Exact form | When there is nothing |
+|---|---|---|
+| Last updated | `**Last updated**: ...` on one line | always filled |
+| Phase | `**Phase**: ...` on one line | always filled |
+| Now | `## Now`, then text | `Nothing in progress.` |
+| Blocked | `## Blocked`, then a table: Item, Why, Since, Waiting on | `None.` instead of the table |
+| Decisions needed | `## Decisions needed from human`, then a `- [ ]` checklist; tick or remove an item once decided | `None.` |
+
 ## Hard rules
+- Never rename or reorder the columns of a fixed heading. A tool will report it as missing.
 - Never overwrite history — append. Updates are a log, not a scratchpad.
 - Every update names **who** (agent or human) and **when**.
 - "Decisions needed" items must be specific and answerable — a question, not a theme.

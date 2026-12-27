@@ -24,7 +24,7 @@ The output is a ready-to-use factory: filled constitution, stack-aware agent bri
 5. **Adapt agent briefs.** Edit `.factory/agents/*.md` where they reference stack specifics: test commands, build commands, and especially the **verifier's** "run the product" procedure (simulator/device commands for mobile). Keep the gate structure and hard rules intact — those are tool-agnostic.
 6. **Configure intake.** In `.factory/intake/README.md`, mark the chosen source as active. For `github`/`linear`/`plane`, fill in the project identifiers the adapter asks for. For `plane`, confirm the self-hosted base URL works (see `.factory/intake/adapters/plane.md`).
 7. **Record the decision.** Write `docs/decisions/0001-<stack-and-factory-choices>.md` using `.factory/templates/adr.md` — include the testing-policy and design-source choices.
-8. **Initialize status.** Set `.factory/status/STATUS.md` to phase `intake` with the tailoring summary.
+8. **Initialize status.** Set `.factory/status/STATUS.md` to phase `intake` with the tailoring summary. Keep its fixed headings (`.factory/agents/status-reporter.md`).
 9. **Present for approval.** Summarize what you changed and why. **Do not start planning or implementation** — the human approves the tailored factory first.
 
 ## Rules for the tailoring agent

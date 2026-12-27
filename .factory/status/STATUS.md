@@ -3,6 +3,8 @@
 > **The 30-second dashboard.** Refreshed on every status update.
 > History lives in [updates/](updates/) — this file is the current state only.
 > If this file and the updates log disagree, the log is truth.
+> Tools read this file: keep the fixed headings listed in
+> [status-reporter.md](../agents/status-reporter.md#fixed-headings).
 
 **Last updated**: {{YYYY-MM-DD HHMM}} by {{agent/human}}
 **Phase**: {{intake | planning | building | verifying | reviewing | shipping}}
