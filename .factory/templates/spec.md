@@ -27,6 +27,8 @@
 
 **What**: {{what it does, for whom}}
 
+**Design**: {{Figma/mockup link — required if this feature has UI; the factory asks for designs up front, see `.factory/EVIDENCE.md`}}
+
 **Acceptance criteria**:
 - [ ] {{checkable criterion}}
 - [ ] {{checkable criterion}}

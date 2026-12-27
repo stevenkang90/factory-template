@@ -24,8 +24,10 @@ status: queued                  # queued | planned | building | verifying | revi
 priority: P1                    # P0 (now) | P1 (next) | P2 (backlog)
 links:
   spec: "specs/spec.md#offline-mode"
+  designs: ["https://figma.example.com/..."]   # REQUIRED when the item involves UI — no design, the item bounces back
   tasks: ["specs/tasks/T-012-offline-persistence.md"]
   updates: [".factory/status/updates/2026-12-27-0915-wave-3-green.md"]
+  evidence: [".factory/evidence/WI-042/"]       # filled as the pipeline produces artifacts
 ```
 
 ## Rules
@@ -33,6 +35,9 @@ links:
 - `id` is factory-assigned and never reused. Source `ref`/`url` always preserved.
 - `acceptance` entries must be **checkable by running something** — a test, a
   user journey, a measured behavior. "Works well" is not an acceptance criterion.
-- `status` transitions follow the pipeline stages in `.factory/FACTORY.md`.
+- Items involving UI must carry `links.designs` — the factory asks for designs
+  **up front**, it does not invent UI (`.factory/EVIDENCE.md`).
+- `status` transitions follow the pipeline stages in `.factory/FACTORY.md`. Each
+  transition carries the evidence bundle defined in `.factory/EVIDENCE.md`.
 - An item with empty or vague `acceptance` **bounces back** with questions.
   The factory does not guess intent.

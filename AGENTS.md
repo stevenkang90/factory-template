@@ -21,28 +21,35 @@
 - **Typecheck**: `{{e.g. npx tsc --noEmit}}`
 - **Lint**: `{{e.g. npm run lint}}`
 - **Unit tests**: `{{e.g. npm test}}`
+- **Integration tests**: `{{e.g. npm run test:integration / none yet}}`
+- **Component/snapshot tests**: `{{e.g. npm run test:snapshots / Paparazzi / none yet}}`
 - **Build (dev)**: `{{e.g. npx expo start / flutter run}}`
 - **Run on simulator/device**: `{{e.g. xcrun simctl boot ... / adb devices}}`
+- **Run locally with stub data**: `{{e.g. EXPO_MOCK_API=1 npx expo start — fixtures in __fixtures__/}}`
 - **E2E tests**: `{{e.g. Maestro / Detox / none yet}}`
+- **Fixtures / stub data**: `{{where mock data lives, e.g. __fixtures__/, mocks/ — happy, empty, loading, error states}}`
 
 ## Non-negotiables
 
 1. **No implementation before an approved spec and plan.** The plan gate is sacred.
-2. **Every wave ends with green tests and a commit.** No exceptions.
-3. **No agent approves its own work.** Review is independent of implementation.
-4. **Humans approve**: the spec, the plan, merges to main, deploys, store releases, and anything irreversible.
-5. **Tasks are file-disjoint.** Two agents never edit the same file in the same wave.
-6. **Done means verified by running the product**, not just compiling.
-7. **Bounded loops**: max 3 review cycles per scope, then escalate to a human with evidence.
-8. **Every stage transition, blocker, and decision-needed event gets a status update** (`.factory/status/`).
+2. **UI work requires approved designs before build.** No design, no UI code — the factory asks for designs up front, it does not invent UI (`.factory/EVIDENCE.md`).
+3. **Every wave ends with green tests and a commit.** No exceptions.
+4. **Every stage hands off with evidence.** A stage without its evidence bundle is not done (`.factory/EVIDENCE.md`).
+5. **No agent approves its own work.** Review is independent of implementation.
+6. **Humans approve**: the spec, the designs, the plan, merges to main, deploys, store releases, and anything irreversible.
+7. **Tasks are file-disjoint.** Two agents never edit the same file in the same wave.
+8. **Done means verified by running the product** — locally, against stub data — not just compiling.
+9. **Bounded loops**: max 3 review cycles per scope, then escalate to a human with evidence.
+10. **Every stage transition, blocker, and decision-needed event gets a status update** (`.factory/status/`).
 
 ## Definition of done (per change)
 
 - [ ] Acceptance criteria from the task brief are met
-- [ ] Tests added/updated and green
+- [ ] Tests added/updated and green **for every test tier the brief requires** (unit / integration / snapshot / E2E — see `.factory/EVIDENCE.md`)
 - [ ] Lint and typecheck clean
+- [ ] For UI: app run locally with stub data; screenshots/recording per acceptance criterion; fidelity to the approved design confirmed
 - [ ] Independent review passed (verdict recorded)
-- [ ] Verified by running the app (verifier evidence: logs/screenshots/recordings)
+- [ ] Verified by running the app (verifier evidence: logs/screenshots/recordings under `.factory/evidence/`)
 - [ ] Status update written and `STATUS.md` refreshed
 
 ## Hard rules for agents
@@ -57,6 +64,7 @@
 ## Escalation — stop and ask the human when
 
 - The spec is ambiguous or self-contradictory
+- A UI task has no approved design — or the design contradicts the spec
 - A task's acceptance criteria can't be met as written
 - Review has failed 3 cycles on the same scope
 - A change would touch files outside any approved plan

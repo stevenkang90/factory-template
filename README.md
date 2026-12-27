@@ -22,9 +22,11 @@ The factory is not a product you install. It's a set of markdown contracts (cons
 ├── TAILORING.md               # Instructions for the agent that adapts this template
 ├── .factory/
 │   ├── FACTORY.md             # The pipeline contract: stages, gates, isolation, status duty
+│   ├── EVIDENCE.md            # Evidence contract: stage handoffs, design gate, testing policy, stub data
 │   ├── agents/                # Role briefs: planner, implementer, reviewer, verifier, status-reporter
 │   ├── intake/                # Work intake: normalized schema + adapters (local/github/linear/plane)
 │   ├── status/                # STATUS.md dashboard + append-only update log
+│   ├── evidence/              # Verification reports + artifacts (screenshots, recordings, logs)
 │   └── templates/             # spec, plan, task-brief, ADR, status-update templates
 ├── specs/
 │   ├── spec.md                # Product spec — the source of truth for what we build
@@ -39,11 +41,27 @@ The factory is not a product you install. It's a set of markdown contracts (cons
 - **The spec is the source of truth.** Code that disagrees with the spec is a bug.
 - **Humans decide** what to build, when it's done, and what ships. **Agents implement, test, review, and report.**
 - **No code before an approved spec and plan.** This is the most important gate.
+- **Designs before UI.** Any change that touches the UI asks for designs up front — the factory never invents UI.
+- **Every stage hands off with evidence.** No evidence, no handoff (`.factory/EVIDENCE.md`).
 - **Every wave ends green and committed.** No exceptions.
 - **Agents never approve their own work.** Review is independent of implementation.
-- **Done means verified by running the product** — not just compiling.
+- **Done means verified by running the product** — locally, against stub data — not just compiling.
 - **Bounded loops**: max 3 review cycles per scope, then escalate to a human.
 - **Status is always current.** `STATUS.md` answers "what's happening?" in 30 seconds.
+
+## Evidence & testing
+
+The factory is flexible about *how* tests are built and strict about *evidence at
+every stage*. `.factory/EVIDENCE.md` defines:
+
+- **Stage handoffs** — what evidence each stage must carry into the next.
+- **A configurable testing policy** — unit, integration, component/snapshot, and
+  E2E (Maestro/Detox) tiers, tuned per project during tailoring. A missing tier
+  or a meaningless assertion is a review FAIL.
+- **Local runs with stub data** — frontend work is verified by running the app
+  against fixtures (never production data), with screenshots per state.
+- **The design gate** — UI work requires approved designs before build; the
+  verifier checks the running app against them.
 
 ## Work intake
 

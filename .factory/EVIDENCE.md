@@ -1,0 +1,81 @@
+# Evidence contract
+
+Work moves between stages as **handoffs**, and every handoff carries evidence.
+A stage is not done when it *feels* done — it is done when the evidence the next
+stage requires exists and is linked. **No evidence, no handoff.**
+
+How tests are built is flexible. What the factory guarantees is that each change
+arrives with evidence at the right tiers, for every stage.
+
+## Stage handoffs
+
+| From → To | Stage produces | Evidence carried in the handoff |
+|---|---|---|
+| Intake → Plan | Normalized work item | Acceptance criteria confirmed; **design linked if UI is involved** (else: bounced for designs) |
+| Plan → Build | `specs/plan.md` + task briefs | Human-approved plan; per task: required **test tiers**, evidence expectations, **design link** for UI tasks |
+| Build → Verify | Code + tests + completion report | Test output per required tier, lint/typecheck clean; for UI: **local run with stub data** + screenshots per state |
+| Verify → Review | Verification report | Pass/fail **per acceptance criterion** with artifacts (logs, screenshots, recordings); test-tier results |
+| Review → Ship | Verdict + findings | Verdict per scope; findings cited to evidence; design-fidelity check for UI |
+| Ship → Report | Shipped change | Release record; links to every artifact above; `STATUS.md` current |
+
+Evidence lives with the work:
+
+- **Task level**: the completion report inside the task brief (`.factory/templates/task.md`).
+- **Verification level**: reports + artifacts under `.factory/evidence/<work-item>/`.
+- **Review level**: verdict + findings recorded per scope, linked from the status update.
+- **Summary level**: every artifact is referenced from a status update
+  (`.factory/status/updates/`), so a human can trace any claim → artifact in one hop.
+
+## UI work: designs up front
+
+Any change that adds or alters user-visible UI must satisfy:
+
+1. **Designs exist before planning finishes.** Figma link, mockup, wireframe, or
+   annotated screenshot — linked in the work item and in every UI task brief.
+2. **A human approves the design** before the task enters a build wave.
+3. The implementer builds **to the design**, not to invention.
+4. The verifier checks the running UI **against the design** (visual fidelity is
+   part of verification); the reviewer confirms the diff matches the approved design.
+
+If no design exists, the factory **stops and asks for one**. It does not invent UI.
+
+## Testing policy (configurable)
+
+The tailoring agent configures tiers in `AGENTS.md` (Commands) and tunes the
+defaults here. The planner assigns tiers per task; the implementer produces
+evidence per tier; the verifier and reviewer check the policy was followed.
+
+| Tier | Question it answers | Typical tools | When required |
+|---|---|---|---|
+| **Unit** | Is the logic correct in isolation? | jest/vitest, XCTest, JUnit | Always, for non-trivial logic |
+| **Integration** | Do modules, stores, and services work together? | testing-library, harnesses against real stores/DB | Data flows, persistence, sync, navigation |
+| **Component / snapshot** | Does the UI render correctly and stay stable? | React Native Testing Library, Paparazzi/Roborazzi, snapshots | Shared components; screens with meaningful states |
+| **E2E** | Does the real user journey work on the real target? | **Maestro**, Detox, XCUITest/Espresso | Critical journeys named in the spec; run at verify |
+
+Rules:
+
+- Every task brief names its **required tiers** and the commands to run them.
+- A **missing tier, or an assertion that proves nothing, is a review FAIL** — not a suggestion.
+- E2E is expensive: reserve it for journeys that matter. Don't E2E everything.
+- Snapshot tests guard stability, not correctness — pair them with behavior assertions.
+- **Flaky tests are defects**: fix or quarantine with a tracked issue. Never ignore.
+- Prefer fewer, meaningful assertions over broad coverage theater.
+
+## Local runs & stub data
+
+Frontend work is verified **by running the app locally** — not by reading the diff.
+
+- Run the app on its target (simulator/device/browser) using the commands in `AGENTS.md`.
+- Use **stub/fixture/mock data — never production data**. Fixtures live in the repo
+  (e.g. `__fixtures__/`, `mocks/`) and cover happy path, empty, loading, and error states.
+- Every UI state that matters gets a **stub state that can be rendered and screenshotted**
+  (empty, loading, error, offline where relevant).
+- Evidence per acceptance criterion: screenshot/recording, naming the stub state used.
+- If a journey needs a backend that isn't ready, stub it at the service boundary and
+  say so in the evidence — the contract with the real backend gets verified later.
+
+## Rules for agents
+
+- Cite evidence for every completion claim — test output, artifact path, verdict.
+- Evidence you can't produce is work not done. Report it, don't wave it through.
+- Never fabricate or reuse stale artifacts. Evidence is dated and from the branch under test.
