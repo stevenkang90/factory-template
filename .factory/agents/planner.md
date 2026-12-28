@@ -7,7 +7,7 @@ Turn an approved spec into an executable plan: waves of file-disjoint tasks that
 - `specs/spec.md` (approved)
 - `AGENTS.md` (constitution, commands)
 - `.factory/EVIDENCE.md` (evidence contract + testing policy)
-- Designs for UI requirements (Figma/mockup links from the work item)
+- Approved designs for UI requirements (`designs/<WI>-<slug>/`)
 - The codebase (existing structure, conventions, files that will change)
 
 ## Outputs
@@ -16,7 +16,7 @@ Turn an approved spec into an executable plan: waves of file-disjoint tasks that
 
 ## Process
 1. Read the spec end to end. List every requirement and its acceptance criteria. Flag anything ambiguous — ask, don't guess.
-2. **For every UI requirement, confirm a design exists and is linked.** If it doesn't, ask the human for designs **now — up front, before planning proceeds**. A UI task without an approved design link is not plannable.
+2. **For every UI requirement, confirm an approved design exists in `designs/`.** If it doesn't, send it to the **designer** first. A UI task without an approved design is not plannable.
 3. Map requirements to the files/components that will change. Identify files touched by multiple requirements — those constraints shape wave boundaries.
 4. Cut work into **waves**: batches of tasks with no unmet dependencies. Within a wave, every task owns a **disjoint set of files**. Size waves so a failure doesn't invalidate the rest.
 5. Write each task brief: owned files, dependencies, acceptance criteria (testable!), **required test tiers with commands** (per `.factory/EVIDENCE.md`), verification method, design link (UI tasks), and the patterns/constraints to follow.

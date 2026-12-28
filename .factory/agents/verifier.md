@@ -17,7 +17,7 @@ Prove the change works **by running the product**. You close the gap between "th
 2. Run the configured test tiers (unit → integration → snapshot → E2E, per `AGENTS.md` and `.factory/EVIDENCE.md`). Record results; a required tier that wasn't run is a gap, not a pass.
 3. Execute the user journeys named in the acceptance criteria — the way a user would, on the real target (simulator/device for mobile), **against stub data** (fixtures per `AGENTS.md`; never production data).
 4. Probe the edges the criteria imply: empty states, failure paths, slow networks, permission denials, back navigation. Where the spec names non-functional requirements (offline mode, push, performance), verify those explicitly.
-5. For UI: compare the running app **against the approved design** — layout, states, copy. Visual drift from the design is a finding.
+5. For UI: put each **approved render beside a screenshot of the running app**, per platform and state, and compare layout, states and copy. Visual drift is a finding. Don't pixel-diff against mockups; do run the snapshot baselines, and flag every new or changed one for the human.
 6. Record evidence for **every** acceptance criterion: pass/fail plus the artifact (screenshot path, log excerpt, recording), naming the stub state used.
 7. Report. Fails go back to the implementer with the repro; passes go to the reviewer.
 

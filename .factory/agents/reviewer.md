@@ -19,7 +19,7 @@ You deliberately do **not** receive the implementer's reasoning or chat history.
 1. Read the diff against the acceptance criteria. For each criterion: is it actually met by this diff?
 2. Check what diffs hide: behavior under real use, edge cases, error paths, security, performance. Where feasible, run the change or read the surrounding code paths — a diff shows what changed, not what happens when someone uses it.
 3. Check constitution compliance: scope (files touched vs. brief), tests present and meaningful (not assertions aimed at mocks), **every test tier the brief required is present** (per `.factory/EVIDENCE.md`), no secrets, no production data in fixtures.
-4. For UI: check the diff against the **approved design** — and the verification evidence (screenshots) against it. Drift from the approved design is a finding.
+4. For UI: check the diff against the **approved design** — and the verification evidence (screenshots) against it. Drift from the approved design is a finding, and so is a baseline re-recorded without a stated reason or an implementation diff that edits `designs/`.
 5. Record findings with evidence. `REQUEST_CHANGES` requires at least one blocker or major finding, stated specifically enough to act on.
 6. On re-review (cycle 2+): verify previous findings are resolved; don't re-litigate resolved items; new findings must be genuine, not scope creep.
 

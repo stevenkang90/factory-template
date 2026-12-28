@@ -12,7 +12,7 @@ build/review artifacts. Uses the `gh` CLI — no extra services.
 | `source.url` | Issue URL |
 | `title`, `summary` | Issue title + body |
 | `acceptance` | Issue body "Acceptance" section (parsed at intake) |
-| `status` | Issue labels: `factory:queued` → `factory:building` → `factory:verifying` → `factory:reviewing` → `factory:shipped` / `factory:blocked` |
+| `status` | Issue labels: `factory:queued` → `factory:designing` (UI only) → `factory:building` → `factory:verifying` → `factory:reviewing` → `factory:shipped` / `factory:blocked` |
 | priority | Labels `factory:P0/P1/P2` |
 
 ## How work arrives
@@ -37,7 +37,7 @@ gh issue comment 123 --body "Wave 3 green: 12/12 tests passing. Evidence: ..."
 1. `gh auth login` (repo scope).
 2. Create the label set once:
    ```bash
-   for s in queued building verifying reviewing shipped blocked; do
+   for s in queued designing building verifying reviewing shipped blocked; do
      gh label create "factory:$s" --color 0e8a16 --description "Factory status: $s" 2>/dev/null || true
    done
    for p in P0 P1 P2; do

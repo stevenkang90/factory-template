@@ -1,0 +1,12 @@
+{
+  "id": "example",
+  "title": "Sample list screen",
+  "status": "draft",
+  "revision": 1,
+  "approvedBy": null,
+  "approvedOn": null,
+  "source": "mockup.html",
+  "platforms": ["web", "mobile"],
+  "states": ["default", "empty", "loading", "error"],
+  "themes": ["light"]
+}
