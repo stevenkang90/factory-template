@@ -27,7 +27,9 @@
 
 **What**: {{what it does, for whom}}
 
-**Design**: {{Figma/mockup link — required if this feature has UI; the factory asks for designs up front, see `.factory/EVIDENCE.md`}}
+**Platforms**: {{web / mobile / both / no UI}}
+
+**Design**: {{`designs/<WI>-<slug>/` once approved; existing sketches or links welcome before that}}
 
 **Acceptance criteria**:
 - [ ] {{checkable criterion}}

@@ -2,7 +2,7 @@
 
 A tailorable AI software factory. Fork it, have an agent tailor it to your project, then run the build loop:
 
-**spec → plan → build waves → verify → review → ship** — with status updates throughout and work intake from GitHub, Linear, Plane, or plain markdown.
+**spec → design → plan → build waves → verify → review → ship** — with status updates throughout and work intake from GitHub, Linear, Plane, or plain markdown.
 
 The factory is not a product you install. It's a set of markdown contracts (constitution, agent briefs, gates, templates) that any coding agent can read and operate. Humans make the decisions; agents do the execution.
 
@@ -11,7 +11,7 @@ The factory is not a product you install. It's a set of markdown contracts (cons
 1. **Fork or copy** this repo into your new project repo.
 2. **Tailor it**: open an agent session and say *"Read `TAILORING.md` and tailor this factory for my project."* Provide your product spec (doc link, paste, or file).
 3. **Review the tailored output**: constitution (`AGENTS.md`), agent briefs (`.factory/agents/`), and spec (`specs/spec.md`). Approve or amend.
-4. **Run the loop**: planner drafts the plan → **you approve** → implementer runs waves → verifier proves it works → reviewer judges → **you ship**.
+4. **Run the loop**: designer mocks up any UI → **you approve** → planner drafts the plan → **you approve** → implementer runs waves → verifier proves it works → reviewer judges → **you ship**.
 
 ## Structure
 
@@ -23,11 +23,13 @@ The factory is not a product you install. It's a set of markdown contracts (cons
 ├── .factory/
 │   ├── FACTORY.md             # The pipeline contract: stages, gates, isolation, status duty
 │   ├── EVIDENCE.md            # Evidence contract: stage handoffs, design gate, testing policy, stub data
-│   ├── agents/                # Role briefs: planner, implementer, reviewer, verifier, status-reporter
+│   ├── design/                # Design contract, AI tooling guide, mockup renderer
+│   ├── agents/                # Role briefs: designer, planner, implementer, reviewer, verifier, status-reporter
 │   ├── intake/                # Work intake: normalized schema + adapters (local/github/linear/plane)
 │   ├── status/                # STATUS.md dashboard + append-only update log
 │   ├── evidence/              # Verification reports + artifacts (screenshots, recordings, logs)
 │   └── templates/             # spec, plan, task-brief, ADR, status-update templates
+├── designs/                   # Design system + mockups and renders per work item
 ├── specs/
 │   ├── spec.md                # Product spec — the source of truth for what we build
 │   ├── plan.md                # Waves of file-disjoint tasks with acceptance criteria
@@ -41,7 +43,7 @@ The factory is not a product you install. It's a set of markdown contracts (cons
 - **The spec is the source of truth.** Code that disagrees with the spec is a bug.
 - **Humans decide** what to build, when it's done, and what ships. **Agents implement, test, review, and report.**
 - **No code before an approved spec and plan.** This is the most important gate.
-- **Designs before UI.** Any change that touches the UI asks for designs up front — the factory never invents UI.
+- **Designs before UI.** Web and mobile mockups are committed and approved before any UI code is written.
 - **Every stage hands off with evidence.** No evidence, no handoff (`.factory/EVIDENCE.md`).
 - **Every wave ends green and committed.** No exceptions.
 - **Agents never approve their own work.** Review is independent of implementation.
@@ -61,7 +63,8 @@ every stage*. `.factory/EVIDENCE.md` defines:
 - **Local runs with stub data** — frontend work is verified by running the app
   against fixtures (never production data), with screenshots per state.
 - **The design gate** — UI work requires approved designs before build; the
-  verifier checks the running app against them.
+  verifier compares the running app with them, and snapshot baselines guard it
+  afterwards (`.factory/design/README.md`).
 
 ## Work intake
 

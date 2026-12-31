@@ -7,7 +7,7 @@
 > [status-reporter.md](../agents/status-reporter.md#fixed-headings).
 
 **Last updated**: {{YYYY-MM-DD HHMM}} by {{agent/human}}
-**Phase**: {{intake | planning | building | verifying | reviewing | shipping}}
+**Phase**: {{intake | design | planning | building | verifying | reviewing | shipping}}
 **Active intake source**: {{local | github | linear | plane}}
 
 ## Now

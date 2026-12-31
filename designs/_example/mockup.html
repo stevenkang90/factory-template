@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: sample list</title>
+<style>
+  :root { --bg:#fff; --text:#1a1a1a; --muted:#666; --line:#ddd; --accent:#2457d6; --danger:#b3261e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121212; --text:#eee; --muted:#aaa; --line:#333; --accent:#8ab0ff; --danger:#ffb4ab; }
+  }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.4 system-ui, sans-serif; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:16px 24px; border-bottom:1px solid var(--line); }
+  h1 { font-size:20px; margin:0; }
+  button { font:inherit; padding:10px 16px; border:0; border-radius:8px; background:var(--accent); color:var(--bg); }
+  main { max-width:720px; margin:0 auto; padding:24px; }
+  li { list-style:none; padding:16px 0; border-bottom:1px solid var(--line); }
+  ul { padding:0; margin:0; }
+  .note { text-align:center; color:var(--muted); padding:48px 0; }
+  .error { color:var(--danger); }
+  .skeleton { height:20px; margin:20px 0; border-radius:6px; background:var(--line); }
+  [data-platform="mobile"] header { padding:12px 16px; }
+  [data-platform="mobile"] main { padding:16px 16px 88px; }
+  [data-platform="mobile"] header button { position:fixed; left:16px; right:16px; bottom:16px; }
+</style>
+<header><h1>Items</h1><button>Add item</button></header>
+<main></main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const platform = q.get('platform') || 'web';
+  const state = q.get('state') || 'default';
+  const theme = q.get('theme') || 'light';
+  const views = {
+    default: '<ul><li>First sample item</li><li>Second sample item</li><li>Third sample item</li></ul>',
+    empty: '<p class="note">No items yet. Add your first one.</p>',
+    loading: '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>',
+    error: '<p class="note error">Could not load items.</p><p class="note"><button>Try again</button></p>',
+  };
+  document.documentElement.dataset.platform = platform;
+  if (views[state]) {
+    document.querySelector('main').innerHTML = views[state];
+    document.documentElement.dataset.rendered = `${platform}-${state}-${theme}`;
+  }
+</script>

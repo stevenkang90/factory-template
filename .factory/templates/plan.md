@@ -12,9 +12,9 @@
 > Every UI task links an approved design. Missing designs are asked for **here,
 > up front** — they are not discovered during build. (`.factory/EVIDENCE.md`)
 
-| Task | Screen/component | Design link | Approved by |
+| Task | Screen/component | Design folder + revision | Approved by |
 |---|---|---|---|
-| T-001 | {{home screen}} | {{figma/file URL}} | {{human, date — or PENDING}} |
+| T-001 | {{home screen}} | {{designs/WI-001-home/ r1}} | {{human, date — or PENDING}} |
 
 ## Test strategy
 

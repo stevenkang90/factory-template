@@ -9,7 +9,9 @@
 - **Name**: {{PROJECT_NAME}}
 - **Summary**: {{ONE_LINE_DESCRIPTION}}
 - **Stack**: {{STACK — e.g. React Native + Expo / Flutter / Swift / Kotlin}}
-- **Platforms**: {{iOS / Android / both}}
+- **Platforms**: {{web / iOS / Android}}
+- **Designs**: `designs/` (system: `designs/DESIGN.md`; contract: `.factory/design/README.md`)
+- **Design tool**: {{any; default is HTML mockups. Record how to export PNGs. Options: `.factory/design/TOOLING.md`}}
 - **Spec**: `specs/spec.md` — source of truth for what we build
 - **Intake source**: {{local | github | linear | plane}} (see `.factory/intake/`)
 
@@ -24,6 +26,8 @@
 - **Integration tests**: `{{e.g. npm run test:integration / none yet}}`
 - **Component/snapshot tests**: `{{e.g. npm run test:snapshots / Paparazzi / none yet}}`
 - **Build (dev)**: `{{e.g. npx expo start / flutter run}}`
+- **Render designs**: `node .factory/design/render.mjs designs/<folder>` (check all: `--check`)
+- **Update snapshot baselines**: `{{command, and the environment they are recorded in}}`
 - **Run on simulator/device**: `{{e.g. xcrun simctl boot ... / adb devices}}`
 - **Run locally with stub data**: `{{e.g. EXPO_MOCK_API=1 npx expo start — fixtures in __fixtures__/}}`
 - **E2E tests**: `{{e.g. Maestro / Detox / none yet}}`
@@ -32,7 +36,7 @@
 ## Non-negotiables
 
 1. **No implementation before an approved spec and plan.** The plan gate is sacred.
-2. **UI work requires approved designs before build.** No design, no UI code — the factory asks for designs up front, it does not invent UI (`.factory/EVIDENCE.md`).
+2. **UI work requires approved designs before build.** No approved design, no UI code. The factory may draft mockups; only a human approves them (`.factory/design/README.md`).
 3. **Every wave ends with green tests and a commit.** No exceptions.
 4. **Every stage hands off with evidence.** A stage without its evidence bundle is not done (`.factory/EVIDENCE.md`).
 5. **No agent approves its own work.** Review is independent of implementation.
@@ -47,7 +51,7 @@
 - [ ] Acceptance criteria from the task brief are met
 - [ ] Tests added/updated and green **for every test tier the brief requires** (unit / integration / snapshot / E2E — see `.factory/EVIDENCE.md`)
 - [ ] Lint and typecheck clean
-- [ ] For UI: app run locally with stub data; screenshots/recording per acceptance criterion; fidelity to the approved design confirmed
+- [ ] For UI: app run locally with stub data; screenshots/recording per acceptance criterion; fidelity to the approved design confirmed on each platform; snapshot baselines added or checked
 - [ ] Independent review passed (verdict recorded)
 - [ ] Verified by running the app (verifier evidence: logs/screenshots/recordings under `.factory/evidence/`)
 - [ ] Status update written and `STATUS.md` refreshed
@@ -64,7 +68,7 @@
 ## Escalation — stop and ask the human when
 
 - The spec is ambiguous or self-contradictory
-- A UI task has no approved design — or the design contradicts the spec
+- A UI task has no approved design (after Design) — or the design contradicts the spec
 - A task's acceptance criteria can't be met as written
 - Review has failed 3 cycles on the same scope
 - A change would touch files outside any approved plan

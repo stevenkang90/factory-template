@@ -6,7 +6,7 @@
 - **Work item**: {{WI-NNN / source ref}}
 - **Wave**: {{N}}
 - **Depends on**: {{T-NNN or "—"}}
-- **Design**: {{Figma/mockup link — REQUIRED for UI tasks; "n/a — no UI" otherwise}}
+- **Design**: {{`designs/<WI>-<slug>/` + revision — REQUIRED for UI tasks; "n/a — no UI" otherwise}}
 - **Status**: {{queued | building | verifying | reviewing | done | blocked}}
 
 ## Owned files
