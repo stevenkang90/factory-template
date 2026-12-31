@@ -1,0 +1,9 @@
+designs:
+  image: node:22
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - designs/**/*
+        - .factory/design/**/*
+  script:
+    - node .factory/design/render.mjs --check
